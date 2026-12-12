@@ -1,42 +1,19 @@
 package com.ricedotwho.dtmap.utils
 
-import com.mojang.blaze3d.vertex.PoseStack
 import com.odtheking.odin.OdinMod.mc
-import com.odtheking.odin.clickgui.HudLayer
 import com.odtheking.odin.clickgui.settings.impl.HUDSetting
 import com.odtheking.odin.clickgui.settings.impl.HudElement
-import com.odtheking.odin.events.RenderExtractEvent
 import com.odtheking.odin.features.Module
 import com.odtheking.odin.utils.Color
-import com.odtheking.odin.utils.render.CustomRenderType
-import com.odtheking.odin.utils.render.PrimitiveRenderer
 import com.ricedotwho.dtmap.DtMap
 import com.ricedotwho.dtmap.features.Condition
 import com.ricedotwho.dtmap.utils.settings.MultiBoolSetting
-import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.SubmitNodeCollector
-import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.core.BlockPos
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.phys.AABB
-import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.Shapes
-import net.minecraft.world.phys.shapes.VoxelShape
-
-inline val Entity.renderX: Double
-    get() =
-        xo + (x - xo) * mc.deltaTracker.getGameTimeDeltaPartialTick(true)
-
-inline val Entity.renderY: Double
-    get() =
-        yo + (y - yo) * mc.deltaTracker.getGameTimeDeltaPartialTick(true)
-
-inline val Entity.renderZ: Double
-    get() =
-        zo + (z - zo) * mc.deltaTracker.getGameTimeDeltaPartialTick(true)
 
 fun Any?.equalsAny(vararg options: Any?): Boolean =
     options.any { this == it }
@@ -69,44 +46,6 @@ fun BlockPos.box(): AABB {
     return (if (shape.isEmpty) Shapes.block().bounds() else shape.bounds()).move(this)
 }
 
-private fun resolveQuadRenderType(depth: Boolean, fullyOpaque: Boolean) = when {
-    depth && fullyOpaque -> CustomRenderType.QUADS_OPAQUE
-    depth -> CustomRenderType.QUADS_TRANSLUCENT
-    fullyOpaque -> CustomRenderType.QUADS_ESP
-    else -> CustomRenderType.QUADS_TRANSLUCENT_ESP
-}
-
-private fun RenderExtractEvent.cameraRelativePose(offset: Vec3 = Vec3.ZERO): PoseStack {
-    val camera = mc.gameRenderer.mainCamera().position()
-    val poseStack = context.poseStack()
-    poseStack.pushPose()
-    poseStack.translate(offset.x - camera.x, offset.y - camera.y, offset.z - camera.z)
-    return poseStack
-}
-
-fun RenderExtractEvent.filledShape(shape: VoxelShape, color: Color, depth: Boolean = false) {
-    val renderType = resolveQuadRenderType(depth, color.alphaFloat >= 0.999f)
-
-    val poseStack = cameraRelativePose()
-    submitGeometry(poseStack, renderType, depth) { pose, buffer ->
-        shape.forAllBoxes { minX, minY, minZ, maxX, maxY, maxZ ->
-            PrimitiveRenderer.addChainedFilledBoxVertices(
-                pose, buffer,
-                minX.toFloat(), minY.toFloat(), minZ.toFloat(),
-                maxX.toFloat(), maxY.toFloat(), maxZ.toFloat(),
-                color.redFloat, color.greenFloat, color.blueFloat, color.alphaFloat
-            )
-        }
-    }
-    poseStack.popPose()
-}
-
-private fun RenderExtractEvent.submitGeometry(poseStack: PoseStack, renderType: RenderType, depth: Boolean, renderer: SubmitNodeCollector.CustomGeometryRenderer) {
-    val collector = context.submitNodeCollector()
-    if (depth) return collector.submitCustomGeometry(poseStack, renderType, renderer)
-    collector.submitCustom(SubmitRenderPhases.SEE_THROUGH_NAME_TAGS, NoDepthSubmit(poseStack.last().copy(), renderType, renderer))
-}
-
 fun Module.dtHUD(
     name: String,
     desc: String = "",
@@ -114,22 +53,23 @@ fun Module.dtHUD(
     default: MutableList<Condition> = mutableListOf(),
     availableConditions: MutableList<Condition> = Condition.entries.toMutableList(),
     toggleable: Boolean = true,
-    x: Int = 10,
-    y: Int = 10,
+    x: Float = 10F,
+    y: Float = 10F,
     scale: Float = 1f,
     block: GuiGraphicsExtractor.(example: Boolean) -> Pair<Int, Int>
 ): HUDSetting {
     val element = HudElement(x, y, scale, !toggleable)
     availableConditions.removeAll(staticConditions)
     val conditions = +MultiBoolSetting("$name Conditions", Condition::class.java, default = default, options = availableConditions)
-    val realBlock: GuiGraphicsExtractor.(example: Boolean) -> Pair<Int, Int> = { example ->
-        if (example || staticConditions.any { it.predicate.invoke() } || conditions.value.any { it.predicate.invoke() }) {
-            this.block(example)
+    val example = { graphics: GuiGraphicsExtractor -> block(graphics, true) }
+    val realBlock: GuiGraphicsExtractor.() -> Unit = {
+        if (staticConditions.any { it.predicate.invoke() } || conditions.value.any { it.predicate.invoke() }) {
+            this.block(false)
         } else {
             DtMap.zero
         }
     }
-    return HUDSetting(name, element, toggleable, desc, this) { example -> HudLayer.DrawnHudContent(element, example, realBlock) }
+    return HUDSetting(name, element, toggleable, desc, this, example, realBlock)
 }
 
 fun Color.lerp(other: Color, t: Float): Color {

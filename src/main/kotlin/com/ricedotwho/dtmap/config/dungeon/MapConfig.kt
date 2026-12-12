@@ -1,4 +1,4 @@
-package com.ricedotwho.dtmap.config
+package com.ricedotwho.dtmap.config.dungeon
 
 import com.mojang.blaze3d.Blaze3D
 import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
@@ -24,9 +24,8 @@ import com.ricedotwho.dtmap.utils.MapImageLoader
 import com.ricedotwho.dtmap.utils.dtHUD
 
 object MapConfig : Module(
-    name = "dtMap",
+    name = "Map",
     description = "downtime map",
-    category = DtMap.dtMapCat,
 ) {
 
     // settings
@@ -74,7 +73,7 @@ object MapConfig : Module(
     val mageColor by ColorSetting("Mage Colour", Color(85, 255, 255), desc = "").withDependency { classColours }
     val berserkColor by ColorSetting("Berserk Colour", Color(255, 85, 85), desc = "").withDependency { classColours }
     val tankColor by ColorSetting("Tank Colour", Color(0, 170, 0), desc = "").withDependency { classColours }
-    val healerColor by ColorSetting("Healer Colour", Color(255, 170, 0), desc = "").withDependency { classColours }
+    val healerColor by ColorSetting("Healer Colour", Color(15, 245, 95), desc = "").withDependency { classColours }
     val classOutlineColour by BooleanSetting("Use class outline colour", true, desc = "").withDependency { classColours }
     val playerHeadBackground by ColorSetting("Outline Colour", Colours.BLACK, desc = "").withDependency { classColours }
     val playerHeadOwnBackground by ColorSetting("Own Outline Colour", Colors.MINECRAFT_RED.withAlpha(0.7f), allowAlpha = true, desc = "").withDependency { classColours }

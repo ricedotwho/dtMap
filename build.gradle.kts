@@ -16,8 +16,6 @@ base {
 }
 
 val targetJavaVersion = 25
-val isMac = OperatingSystem.current().isMacOsX
-val isArm64 = setOf("aarch64", "arm64").contains(System.getProperty("os.arch"))
 
 java {
     toolchain {
@@ -59,10 +57,7 @@ repositories {
     google()
     maven ( url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" )
     maven ( url = "https://repo.hypixel.net/repository/Hypixel" )
-
-    maven("https://api.modrinth.com/maven") {
-        name = "Modrinth"
-    }
+    maven("https://jitpack.io")
 }
 
 val bundled: Configuration by configurations.creating
@@ -78,12 +73,10 @@ dependencies {
 
     implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 
-    compileOnly("maven.modrinth:sodium:mc1.21.11-0.8.6-fabric") { isTransitive = false }
-
     implementation("com.google.code.gson:gson:2.10.1")
-    runtimeOnly("me.djtheredstoner:DevAuth-fabric:1.2.2")
+//    runtimeOnly("me.djtheredstoner:DevAuth-fabric:1.2.2")
 
-    implementation("maven.modrinth:odin:${project.property("odin_version")}")
+    implementation("com.github.odtheking:Odin:${property("odin_commit")}")
 
     bundled("androidx.compose.runtime:runtime-desktop:1.10.0") {
         exclude("org.jetbrains.kotlin")

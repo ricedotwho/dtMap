@@ -7,8 +7,8 @@ import com.odtheking.odin.events.MessageEvent
 import com.odtheking.odin.events.core.EventBus
 import com.odtheking.odin.events.core.on
 import com.odtheking.odin.utils.Color
-import com.ricedotwho.dtmap.config.AutoDE
-import com.ricedotwho.dtmap.config.MapConfig
+import com.ricedotwho.dtmap.config.dungeon.AutoDE
+import com.ricedotwho.dtmap.config.dungeon.MapConfig
 import com.ricedotwho.dtmap.features.SoloClear
 import com.ricedotwho.dtmap.features.map.DungeonMap.mapCenter
 import com.ricedotwho.dtmap.features.map.DungeonMap.roomSize

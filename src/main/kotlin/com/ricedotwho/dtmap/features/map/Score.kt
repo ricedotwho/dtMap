@@ -5,8 +5,8 @@ import com.odtheking.odin.utils.skyblock.Island
 import com.odtheking.odin.utils.skyblock.LocationUtils
 import com.odtheking.odin.utils.skyblock.dungeon.DungeonListener
 import com.ricedotwho.dtmap.DtMap.zero
-import com.ricedotwho.dtmap.config.MapConfig
-import com.ricedotwho.dtmap.config.ScoreCalculation
+import com.ricedotwho.dtmap.config.dungeon.MapConfig
+import com.ricedotwho.dtmap.config.dungeon.ScoreCalculation
 import com.ricedotwho.dtmap.events.MapEvents
 import com.ricedotwho.dtmap.features.SoloClear
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents

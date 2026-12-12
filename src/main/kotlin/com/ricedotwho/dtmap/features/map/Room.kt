@@ -3,8 +3,8 @@ package com.ricedotwho.dtmap.features.map
 import com.odtheking.odin.OdinMod.mc
 import com.odtheking.odin.utils.Color
 import com.odtheking.odin.utils.Color.Companion.darker
-import com.ricedotwho.dtmap.config.MapConfig
-import com.ricedotwho.dtmap.config.SoloClearConfig
+import com.ricedotwho.dtmap.config.dungeon.MapConfig
+import com.ricedotwho.dtmap.config.dungeon.SoloClearConfig
 import com.ricedotwho.dtmap.features.SoloClear
 import com.ricedotwho.dtmap.features.map.Scan.roomsList
 import com.ricedotwho.dtmap.utils.Colours

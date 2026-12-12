@@ -1,4 +1,4 @@
-package com.ricedotwho.dtmap.config
+package com.ricedotwho.dtmap.config.dungeon
 
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
 import com.odtheking.odin.features.Module
@@ -13,9 +13,8 @@ import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.network.chat.Component
 
 object RoomSecrets : Module(
-    name = "dtRoomSecrets",
+    name = "Room Secrets",
     description = "provided t ytouu by dtMi0",
-    category = DtMap.dtMapCat,
 ) {
     private val secretsRegex = Regex(".+§7(\\d+)/(\\d+) Secrets")
     private val hideActionBar by BooleanSetting("Hide from action bar", false, desc = "")

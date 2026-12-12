@@ -1,4 +1,4 @@
-package com.ricedotwho.dtmap.config
+package com.ricedotwho.dtmap.config.dungeon
 
 import com.odtheking.odin.clickgui.settings.AlwaysActive
 import com.odtheking.odin.clickgui.settings.impl.BooleanSetting
@@ -8,9 +8,8 @@ import com.ricedotwho.dtmap.DtMap
 
 @AlwaysActive
 object SoloClearConfig : Module(
-    name = "dtSoloClearing",
+    name = "Solo Clearing",
     description = "downtime other",
-    category = DtMap.dtMapCat,
 ) {
     val soloClearing by SelectorSetting("Solo Clearing", SoloClearing.AUTO, desc = "")
     val soloClearHudInsight by BooleanSetting("Hud Insight Peek", false, desc = "")

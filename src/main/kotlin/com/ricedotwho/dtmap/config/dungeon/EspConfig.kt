@@ -1,4 +1,4 @@
-package com.ricedotwho.dtmap.config
+package com.ricedotwho.dtmap.config.dungeon
 
 import com.odtheking.odin.clickgui.settings.AlwaysActive
 import com.odtheking.odin.clickgui.settings.RenderableSetting.Companion.withDependency
@@ -14,9 +14,8 @@ import com.ricedotwho.dtmap.DtMap
 
 @AlwaysActive
 object EspConfig : Module(
-    name = "dtEsp",
+    name = "Esp",
     description = "downtime esp",
-    category = DtMap.dtMapCat,
 ) {
     val doorEspCat by DropdownSetting("Door Esp", desc = "")
     val doorEsp by BooleanSetting("Door Esp Enabled", false, desc = "").withDependency { doorEspCat }

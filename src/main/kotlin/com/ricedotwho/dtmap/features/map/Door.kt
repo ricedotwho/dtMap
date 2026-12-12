@@ -2,7 +2,7 @@ package com.ricedotwho.dtmap.features.map
 
 import com.odtheking.odin.utils.Color
 import com.odtheking.odin.utils.Color.Companion.darker
-import com.ricedotwho.dtmap.config.MapConfig
+import com.ricedotwho.dtmap.config.dungeon.MapConfig
 import com.ricedotwho.dtmap.features.SoloClear
 import net.minecraft.client.gui.GuiGraphicsExtractor
 

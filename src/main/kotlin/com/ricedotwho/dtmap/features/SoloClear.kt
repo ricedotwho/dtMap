@@ -7,10 +7,10 @@ import com.odtheking.odin.utils.render.drawWireFrameBox
 import com.odtheking.odin.utils.skyblock.Island
 import com.odtheking.odin.utils.skyblock.LocationUtils
 import com.ricedotwho.dtmap.DtMap
-import com.ricedotwho.dtmap.config.EspConfig
-import com.ricedotwho.dtmap.config.MapConfig
-import com.ricedotwho.dtmap.config.SoloClearConfig
-import com.ricedotwho.dtmap.config.SoloClearing
+import com.ricedotwho.dtmap.config.dungeon.EspConfig
+import com.ricedotwho.dtmap.config.dungeon.MapConfig
+import com.ricedotwho.dtmap.config.dungeon.SoloClearConfig
+import com.ricedotwho.dtmap.config.dungeon.SoloClearing
 import com.ricedotwho.dtmap.events.MapEvents
 import com.ricedotwho.dtmap.features.map.Door
 import com.ricedotwho.dtmap.features.map.DoorEsp

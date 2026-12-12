@@ -10,14 +10,13 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.odtheking.odin.clickgui.GuiTheme
 import com.odtheking.odin.clickgui.settings.RenderableSetting
+import com.odtheking.odin.clickgui.settings.Saving
 import com.odtheking.odin.clickgui.settings.impl.label
 import com.odtheking.odin.clickgui.ui.AnimatedVisibility
-import com.odtheking.odin.clickgui.ui.Gap
-import com.odtheking.odin.clickgui.ui.Pill
 import com.odtheking.odin.clickgui.ui.SettingRow
-import com.odtheking.odin.clickgui.ui.textCentered
-import com.odtheking.odin.utils.Color.Companion.brighter
-import com.odtheking.odin.utils.Color.Companion.darker
+import com.odtheking.odin.clickgui.ui.components.Gap
+import com.odtheking.odin.clickgui.ui.components.Pill
+import com.odtheking.odin.clickgui.ui.components.textCentered
 import com.odtheking.odin.utils.Colors
 import com.odtheking.odin.utils.render.roundedOutline
 import com.odtheking.odin.utils.render.roundedRect
@@ -30,7 +29,6 @@ import com.odtheking.odin.utils.ui.compose.drawBehind
 import com.odtheking.odin.utils.ui.compose.offset
 import com.odtheking.odin.utils.ui.compose.size
 import com.odtheking.odin.utils.ui.compose.width
-import com.ricedotwho.dtmap.utils.lerp
 
 class MultiBoolSetting<E : Enum<E>>(
     name: String,
