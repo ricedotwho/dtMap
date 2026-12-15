@@ -256,6 +256,7 @@ object Scoreboard {
                     stats.puzzles.find { it == Puzzle.BLAZE }.let { it?.status = PuzzleStatus.Completed }
 
                 "bat killed", "bat killed!", "bat dead", "bat dead!" -> {
+                    if (name == mc.player?.name?.string) return@on
                     stats.bats.add(name)
                 }
             }
